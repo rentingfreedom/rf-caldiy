@@ -2,6 +2,8 @@
   "$schema": "https://turborepo.org/schema.json",
   "globalDependencies": ["yarn.lock"],
   "globalEnv": [
+    "RF_ISOLATE_BOOKINGS",
+    "RF_SHARED_EVENT_TYPE_IDS",
     "ALLOWED_HOSTNAMES",
     "ANALYZE",
     "AWAITING_PAYMENT_EMAIL_DELAY_MINUTES",

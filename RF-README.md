@@ -14,7 +14,16 @@ self-hosted booking site.
   idempotency key is scoped per event type, so two same-time bookings on different event
   types don't collide on `Booking_idempotencyKey_key`.
 
-Both are inert unless `RF_ISOLATE_BOOKINGS=1` is set at runtime.
+- `packages/trpc/server/routers/viewer/slots/util.ts`: a slot someone is holding on one
+  event type (while on its booking form, ~5 min, and lingering after a booking) no longer
+  hides that time on the user's other event types, except between shared types.
+- `turbo.json`: `RF_ISOLATE_BOOKINGS` and `RF_SHARED_EVENT_TYPE_IDS` are declared in
+  `globalEnv`. The web image starts Next.js through `turbo run start`, and turbo's strict
+  env mode strips undeclared variables, so without this the web app never sees the flag
+  (the API, started without turbo, does). Any other env var the web app must read has to
+  be in `globalEnv` too.
+
+All of it is inert unless `RF_ISOLATE_BOOKINGS=1` is set at runtime.
 
 ## Images
 

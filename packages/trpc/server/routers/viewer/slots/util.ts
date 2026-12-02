@@ -161,7 +161,20 @@ export class AvailableSlotsService {
         currentTimeInUtc,
       })) || [];
 
-    const slotsSelectedByOtherUsers = unexpiredSelectedSlots.filter((slot) => slot.uid !== bookerClientUid);
+    let slotsSelectedByOtherUsers = unexpiredSelectedSlots.filter((slot) => slot.uid !== bookerClientUid);
+
+    // RF patch: isolated availability. A slot someone is holding on one event type
+    // (while filling in its booking form) must not hide that time on the user's
+    // other event types, unless both are listed in RF_SHARED_EVENT_TYPE_IDS.
+    if (process.env.RF_ISOLATE_BOOKINGS === "1") {
+      const shared = new Set(
+        (process.env.RF_SHARED_EVENT_TYPE_IDS || "").split(",").map((v) => Number(v.trim())).filter(Boolean)
+      );
+      slotsSelectedByOtherUsers = slotsSelectedByOtherUsers.filter(
+        (slot) =>
+          slot.eventTypeId === eventTypeId || (shared.has(eventTypeId) && shared.has(slot.eventTypeId))
+      );
+    }
 
     await _cleanupExpiredSlots({ eventTypeId });
 
