@@ -24,3 +24,6 @@ Both are inert unless `RF_ISOLATE_BOOKINGS=1` is set at runtime.
 - `ghcr.io/compoundconsultingai/rf-caldiy-api`
 
 The upstream CI workflows were removed from this repo.
+
+`apps/web/calendso.yaml` (an unreferenced upstream example API doc) was dropped because it
+contains an example Google OAuth token that GitHub push protection rejects.
