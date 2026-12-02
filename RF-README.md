@@ -29,8 +29,8 @@ All of it is inert unless `RF_ISOLATE_BOOKINGS=1` is set at runtime.
 
 `.github/workflows/build-images.yml` builds and pushes:
 
-- `ghcr.io/compoundconsultingai/rf-caldiy-web`
-- `ghcr.io/compoundconsultingai/rf-caldiy-api`
+- `ghcr.io/rentingfreedom/rf-caldiy-web`
+- `ghcr.io/rentingfreedom/rf-caldiy-api`
 
 The upstream CI workflows were removed from this repo.
 
