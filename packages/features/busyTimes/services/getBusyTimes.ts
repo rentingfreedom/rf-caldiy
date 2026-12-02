@@ -132,6 +132,18 @@ export class BusyTimesService {
     const busyTimes = bookings.reduce((aggregate: EventBusyDetails[], booking) => {
       const { id, startTime, endTime, eventType, title, ...rest } = booking;
 
+      // RF patch: isolated availability. When RF_ISOLATE_BOOKINGS=1, a booking on a
+      // different event type does not block this one, unless both event types are
+      // listed in RF_SHARED_EVENT_TYPE_IDS (e.g. host-attended consults/walk-throughs).
+      if (process.env.RF_ISOLATE_BOOKINGS === "1" && eventTypeId && eventType?.id && eventType.id !== eventTypeId) {
+        const shared = new Set(
+          (process.env.RF_SHARED_EVENT_TYPE_IDS || "").split(",").map((v) => Number(v.trim())).filter(Boolean)
+        );
+        if (!(shared.has(eventTypeId) && shared.has(eventType.id))) {
+          return aggregate;
+        }
+      }
+
       const minutesToBlockBeforeEvent = (eventType?.beforeEventBuffer || 0) + (afterEventBuffer || 0);
       const minutesToBlockAfterEvent = (eventType?.afterEventBuffer || 0) + (beforeEventBuffer || 0);
 
